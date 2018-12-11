@@ -11,7 +11,7 @@ Before starting you need to know you'll need an additional way to control your A
 * And you are ready to go
 
 ## How to operate:
-This part of the guide assumes you are going to you use either one of the provided mapping configuration files or you made your own. If you don't have it and want to make one jump to [this section](#Creating a mapping file)
+This part of the guide assumes you are going to you use either one of the provided mapping configuration files or you made your own. If you don't have it and want to make one jump to [this section](#creating-a-mapping-file)
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
