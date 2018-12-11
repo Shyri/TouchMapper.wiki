@@ -10,8 +10,8 @@ Before starting you need to know you'll need an additional way to control your A
 * Now download Touch Mapper Launcher [here](https://github.com/Shyri/TouchMapperLauncher)
 * And you are ready to go
 
-## How To operate:
-This part of the guide assumes you are going to you use either one of the provided mapping configuration files or you made your own. If you don't have it and want to make one jump to (link to Mapping file format)
+## How to operate:
+This part of the guide assumes you are going to you use either one of the provided mapping configuration files or you made your own. If you don't have it and want to make one jump to [this section](#Creating a mapping file)
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
@@ -22,7 +22,7 @@ After some few logs it should say something like 'Server connected', and this is
 
 Whenever you are done you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
-- Mapping file format
+## Creating a mapping file
 In order to work, Touch Mapper needs a mapping config file. It will tell which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here]. If the game you want to play is not there you'll need to make your own config file. In this tutorial you'll learn how I did to map a game step by step.
 
 
