@@ -48,9 +48,19 @@ But using you device's IP.
 Open Vysor in your computer and you should be able to see something like this:
 [screenshot]
 
-You can check now that for every click you make in vysor you are going to see the coordinates in the top bar.
+You can check now that for every click you make in Vysor you are going to see the coordinates in the top bar.
 
-Mapping the joystick:
-TODO
 Mapping the fire button:
 // TODO
+- TAP Mapping:
+	The most basic kind of mapping is the type "TAP". This represents a normal tap (touch and lift the finger) in a particular place in the screen (x and y coordinates). So we add a new mapping, like the example below:
+	[Example with tap mapping]
+	"type" is going to tell the mapp which type of mapping is it going to be, in this case "TAP".
+	"x" and "y" are the coordinates in which the tap event will be simulated
+	"keyCode" is the key code
+Mapping the joystick:
+TODO
+- Circle Mapping
+	This is suitable to map a normal circular joystick 
+
+
