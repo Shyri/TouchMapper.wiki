@@ -46,11 +46,18 @@ Connect your computer to your device using adb, for that open a terminal and typ
 > adb connect 192.168.1.33
 
 But using you device's IP.
+
 Open Vysor in your computer and you should be able to see something like this:
+
 [screenshot]
 
 You can check now that for every click you make in Vysor you are going to see the coordinates in the top bar.
 
+In this game, the basic actions are move and shoot.
+
+Shooting action is performed by clicking on a circle button on the bottom right side in the screen.
+[screenshot]
+Usin Vysor to click on that button will show the click coordinates. 
 Mapping the fire button:
 // TODO
 - TAP Mapping:
