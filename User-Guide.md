@@ -3,7 +3,6 @@ Before starting you need to know you'll need an additional way to control your A
 ## Initial Setup:
 * Before starting check you should have ADB installed [link to install adb].
 * Once you have adb installed you need to enable development tools in your Android TV box
-* (Screenshot)
 * Download the latest version apk [here](https://github.com/Shyri/TouchMapper/releases)
 * After installing it in your device you need to navigate Settings->Keyboard->Manage Keyboards
 * Search Touch Mapper and enable it.
@@ -11,31 +10,47 @@ Before starting you need to know you'll need an additional way to control your A
 * And you are ready to go
 
 ## How to operate:
-This part of the guide assumes you are going to you use either one of the provided mapping configuration files or you made your own. If you don't have it and want to make one jump to [this section](#creating-a-mapping-file)
+This guide assumes you are going to you use either one of the provided mapping files or you made your own. Here we'll use mapping for Into the Dead 2. If you don't have a mapping file for the game and want to make one jump to [this section](#creating-a-mapping-file)
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
-Now you can run Touch Mapper application, use the 'Select Input Method' button and select Touch Mapper. From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet. You still can use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game. 
+Run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
 
-Now in your computer launch the Touch Mapper Launcher. Select the mapping config file and input the IP of the device, then click connect.
+Now in your computer launch the Touch Mapper Launcher. Select the mapping config file, input the IP of the device, then click connect.
+[screenshot]
 After some few logs it should say something like 'Server connected', and this is it, now your game input will map to touch events specified by the mapping config file.
+[screenshot]
 
 Whenever you are done you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
 ## Creating a mapping file
-In order to work, Touch Mapper needs a mapping config file. It will tell which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here]. If the game you want to play is not there you'll need to make your own config file. In this tutorial you'll learn how I did to map a game step by step.
+In order to work, Touch Mapper needs a mapping config file. It will tell the app which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here]. If the game you want to play is not there you'll need to make your own config file. Follow these steps to make your own config file:
 
+First you want to know which keyCode and axisCode correspond to your gamepad buttons and joysticks, at least those you want to know. You also want to know the deviceId of your gamepad. To know all that Touch Mapper has a special screen you can access opening the application and using the "Gamepad Test" button.
 
-- TAP Mapping:
-	The most basic kind of mapping is the type "TAP". This represents a normal tap (touch and lift the finger) in a particular place in the screen (x and y coordinates). So we add a new mapping, like the example below:
-	[Example with tap mapping]
-	"type" is going to tell the mapp which type of mapping is it going to be, in this case "TAP".
-	"x" and "y" are the coordinates in which the tap event will be simulated
-	"keyCode" is the key code
+Open that screen and click any button on your gamepad. The deviceId will display here:
+[screenshot]
 
-- Circle Mapping
-	This is suitable to map a normal circular joystick 
+Also you can check the keyCode for every button in your gamepad just by touching that button and seeing it here:
+[screenshot]
+And moving your joysticks you'll be able to tell which axis code correspond to which joystick axis.
 
-- How to map a game
-[Example with space game]:
+This is the data I could collect from my gamepad but it doesn't necessarily mean it will be same in yours:
+[Include gamepad data]
 
+If we want to know where should we map the touch events we'll need to know the coordinates of the on-screen controls. For that you can enable two developer options called "Show Taps" and "Pointer Location".
+
+Now it is time to open the game. In this guide I'll be mapping Galaxy on Fire 2
+
+Connect your computer to your device using adb, for that open a terminal and type:
+> adb connect 192.168.1.33
+But using you device's IP.
+Open Vysor in your computer and you should be able to see something like this:
+[screenshot]
+
+You can check now that for every click you make in vysor you are going to see the coordinates in the top bar.
+
+Mapping the joystick:
+TODO
+Mapping the fire button:
+// TODO
