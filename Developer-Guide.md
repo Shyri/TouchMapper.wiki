@@ -1,8 +1,8 @@
-The following lines describe a bit the process followed to make this work without needing of a root, if you just want a clear concise description of the architecture go to TLDR (link)
+The following text describe a bit the process followed to make this work without needing of a root, if you just want a clear concise description of the architecture go to TLDR (link)
 
 Android doesn't make it easy to simulate touch events. If you are familiar with Android APIs you may know there's a system service called InputManagerService that as the name says, it manages the input events.
-You can navigate its internals here: https://android.googlesource.com/platform/frameworks/base/+/a2910d0/services/java/com/android/server/input/InputManagerService.java
-There you can find a method called "injectInputEvent" that will in fact let you inject touch events to the system. Well the first problem comes here when you try to get the instance of the service like this:
+You can navigate its internals [InputManagerService](https://android.googlesource.com/platform/frameworks/base/+/a2910d0/services/java/com/android/server/input/InputManagerService.java): 
+You can find a method called "injectInputEvent" that will in fact let you inject touch events to the system. Well the first problem comes here when you try to get the instance of the service like this:
 (InputManager) getSystemService(Context.INPUT_SERVICE);
 You are getting actually InputManager which is an interface that InputManagerService implements but doesn't expose the methid "injectInputEvent". HA! No trouble for a 'real hacker' we know it will always be a insntance of InputManagerService so we will access it through reflection! Well that is good enough except for the problem that you could almost infer from reading the code in the previous link: "injectInputEvent" will require you to declare INJECT_EVENTS permission in the AndroidManifest.xml
 Ok That's cool lets declare that permission and go on. Fail! Android Studio will warn you: that permission is only valid if your application is a system application, i.e. one of the crapware apps that the manufacturer decided to ship your device with.
