@@ -1,7 +1,7 @@
 Before starting you need to know you'll need an additional way to control your Android TV device other than the gamepad that will be mapped to touch events and will , if you have a TV remote that can send CEC commands to TV that's enough. If you don't have any other way to control it I'd recommend you use [Vysor](https://www.vysor.io/) that will let you control the whole device from your computer, and also will come handy to create mapping config files.
 
 ## Initial Setup:
-* Before starting check you should have ADB installed [link to install adb].
+* Before starting check you should have [ADB installed](https://developer.android.com/studio/command-line/adb).
 * Once you have adb installed you need to enable development tools in your Android TV box
 * Download the latest version apk [here](https://github.com/Shyri/TouchMapper/releases)
 * After installing it in your device you need to navigate Settings->Keyboard->Manage Keyboards
@@ -21,7 +21,7 @@ Now in your computer launch the Touch Mapper Launcher. Select the mapping config
 After some few logs it should say something like 'Server connected', and this is it, now your game input will map to touch events specified by the mapping config file.
 [screenshot]
 
-Whenever you are done you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
+Whenever you are done playing you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
 ## Creating a mapping file
 In order to work, Touch Mapper needs a mapping config file. It will tell the app which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here]. If the game you want to play is not there you'll need to make your own config file. Follow these steps to make your own config file:
