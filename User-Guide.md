@@ -44,6 +44,7 @@ Now it is time to open the game. In this guide I'll be mapping Galaxy on Fire 2
 
 Connect your computer to your device using adb, for that open a terminal and type:
 > adb connect 192.168.1.33
+
 But using you device's IP.
 Open Vysor in your computer and you should be able to see something like this:
 [screenshot]
