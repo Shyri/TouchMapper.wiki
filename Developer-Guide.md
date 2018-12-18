@@ -24,43 +24,41 @@ Well the hard part is done. We have some code capable of injecting touch events.
 The problem is, this **InputMethodService** will actually run in the **context of an application** and by a user that Android creates specifically to run this app. And our **TouchSimulator** will be run by adb user and in a separated process. How do we make the InputMethodService two to talk to the TouchSimulator?
 Android provides a few ways to perform communication between processes at a high level, but all of them require of the class **Context** to work. For InputMethodService that is not a problem, every Service has an application Context. But for TouchSimulator that simply doesn't exist because Android is not injecting a Context. After thinking a while, hooking them with a socket seemed to be the way to go.
 
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/Diagram1.png)
+
 ## TLDR:
 To sum up: TouchSimulator will inject touch events in the system, but for that it needs to be run through adb so we can avoid root. We'll package it inside the apk to come always along with the rest of the app even though it will never be run from an actual application context. To capture game input we'll use an InputMethodService that will run in an application context, and to communicate between them we'll hook them with a socket. The gamepad input events will be passed by the receiver to a TouchMapper actually run from adb and will use a configuration file to know which gamepad input maps to which touch events and where in the screen. And then the TouchSimulator will inject them into the InputManagerService
-![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/Diagram1.png)
 
 ## Component details
 ### GameInputMethodService
 The GameInputMethodService needs to be enabled as an InputMethod in the Android settings menu. This service will receive events in the form of KeyEvent and MotionEvent. For Simplicity it will only intercept events from one single device. It will read the configuration file json that will specify the id of the device to capture input from.
-(image)
 
 ### InputSender & InputReceiver
-InputSender will get those KeyEvent and MotionEvent and serialize them to send as messages into a socket. On the other side of the socket we'll have InputReceiver running in a different process than the application and by a different user, the one used by adb. InputReceiver will unserialize the messages and turn them into KeyEvent and MotionEvent again to pass them to the TouchMapper
-(image)
+InputSender will get those KeyEvent and MotionEvent and serialize them to send as messages into a socket. On the other side of the socket we'll have InputReceiver running in a different process than the application and by a different user, the one used by adb. InputReceiver will deserialize the messages and turn them into KeyEvent and MotionEvent again to pass them to the TouchMapper
 
 ### TouchMapper & TouchConfig
 TouchConfig represents the configuration json file. Because this json file will be used both by the InputMethodService and the TouchMapper, it needs to have a specific location, this being the external files directory of the application. TouchMapper will read the file as TouchConfig. So whenever a KeyEvent or MotionEvent comes from the InputReceiver, TouchMapper will check the TouchConfig to know if any of the TouchMappings needs to respond to that event. If someone does, it will use the TouchSimulator to perform the touch event. Examples of this are TapMapping or CircleMapping. These mappings will only need to tell the TouchSimulator their ids and the action (UP, MOVE, DOWN,... ) to perform.
-(image)
 
 ### TouchSimulator
 TouchSimulator gives a higher level way to inject touch events and manages all the hard part of keeping track of the active pointers and properties that the InputManager needs to be given in order to work properly with the multitouch events.
-(image)
 
 ## How to launch:
-In order to facilitate running the copmuter adb side, an application was made named Touch Mapper Launcher. What this application does is basically this few steps:
+In order to facilitate running the computer adb side, an application was made named Touch Mapper Launcher. What this application does is basically this few steps:
 
 1. Start ADB and connect to the device
 It assumes you are going to use ADB over Wifi, so it'll use the device IP to connect to the Android Device
 
 2. Copy the config file
 The user will tell the app which configuration file to use, the app will upload it to the external storage directory inside the device where both the Android app and the TouchMapper will expect it to be
-adb push ...
+`adb push ...`
 
 3. Get the apk location
 Since the java classes to run from adb will be packaged inside the apk we need to know where the apk is, this will be returned by:
-"adb shell pm path es.shyri.touchmapper"
+`"adb shell pm path es.shyri.touchmapper"`
 
 4. Start the program
 This command will find the class to run inside the apk returned by previous command and run it
-"adb shell sh -c "CLASSPATH=/data/app/es.shyri.touchmapper" + id + " " +
-                                        "/system/bin/app_process32 " +
-                                        "/system/bin es.shyri.touchmapper.Main" "
+```
+adb shell sh -c "CLASSPATH=/data/app/<apk path> /system/bin/app_process32 /system/bin es.shyri.touchmapper.Main"
+```
+Now it should be up and running and you can follow the user guide to know how to run the application side.
