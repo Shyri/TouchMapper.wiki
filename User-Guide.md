@@ -14,7 +14,11 @@ This guide assumes you are going to you use either one of the provided mapping f
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
-Run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. 
+In your computer launch the Touch Mapper Launcher. Select the mapping config file, input the IP of the device, then click connect.
+After some few logs it should say something like 'Starting server', and this is it, now your game input will map to touch events specified by the mapping config file.
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher1.png)
+
+Now run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. 
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper1.png)
 From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
 
