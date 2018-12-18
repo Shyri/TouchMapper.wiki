@@ -60,7 +60,7 @@ If we want to know where should we map the touch events we'll need to know the c
 Now it is time to open the game. In this guide I'll be mapping Galaxy on Fire 2
 
 Connect your computer to your device using adb, for that open a terminal and type:
-> adb connect 192.168.1.33
+`adb connect 192.168.1.33`
 
 But using you device's IP.
 
