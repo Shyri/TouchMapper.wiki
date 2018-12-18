@@ -18,11 +18,6 @@ Run Touch Mapper Android application, use the 'Select Input Method' button and s
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper1.png)
 From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
 
-
-Now in your computer launch the Touch Mapper Launcher. Select the mapping config file, input the IP of the device, then click connect.
-After some few logs it should say something like 'Starting server', and this is it, now your game input will map to touch events specified by the mapping config file.
-![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher1.png)
-
 Whenever you are done playing you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
 ## Creating a mapping file
