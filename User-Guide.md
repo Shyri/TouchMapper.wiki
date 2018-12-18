@@ -26,7 +26,7 @@ After some few logs it should say something like 'Server connected', and this is
 Whenever you are done playing you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
 ## Creating a mapping file
-In order to work, Touch Mapper needs a mapping config file. It will tell the app which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here]. If the game you want to play is not there you'll need to make your own config file. Follow these steps to make your own config file:
+In order to work, Touch Mapper needs a mapping config file. It will tell the app which gamepad input maps to what kind of touch events and where in the screen. You can find config files for several games [here](https://github.com/Shyri/TouchMapper/tree/master/app/src/test/resources/samples). If the game you want to play is not there you'll need to make your own config file. Follow these steps to make your own config file:
 
 First you want to know which keyCode and axisCode correspond to your gamepad buttons and joysticks, at least those you want to know. You also want to know the deviceId of your gamepad. To know all that Touch Mapper has a special screen you can access opening the application and using the "Gamepad Test" button.
 
