@@ -6,7 +6,7 @@ Before starting you need to know you'll need an additional way to control your A
 * Download the latest version apk [here](https://github.com/Shyri/TouchMapper/releases)
 * After installing it in your device you need to navigate Settings->Keyboard->Manage Keyboards
 * Search Touch Mapper and enable it.
-* Now download Touch Mapper Launcher [here](https://github.com/Shyri/TouchMapperLauncher)
+* Now download Touch Mapper Launcher [here](https://github.com/Shyri/TouchMapperLauncher/releases)
 * And you are ready to go
 
 ## How to operate:
