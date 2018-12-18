@@ -1,4 +1,4 @@
-The following text describe a bit the process followed to make this work without needing of a root, if you just want a clear concise description of the architecture go to TLDR (link)
+The following text describe a bit the process followed to make this work without needing of a root, if you just want a clear concise description of the architecture go to [TLDR](#TLDR)
 
 ## How to avoid rooting the device
 Android doesn't make it easy to simulate touch events. If you are familiar with Android APIs you may know there's a system service called **InputManagerService** that as the name says, it manages the input events.
@@ -26,7 +26,7 @@ Android provides a few ways to perform communication between processes at a high
 
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/Diagram1.png)
 
-## TLDR:
+## TLDR
 To sum up: TouchSimulator will inject touch events in the system, but for that it needs to be run through adb so we can avoid root. We'll package it inside the apk to come always along with the rest of the app even though it will never be run from an actual application context. To capture game input we'll use an InputMethodService that will run in an application context, and to communicate between them we'll hook them with a socket. The gamepad input events will be passed by the receiver to a TouchMapper actually run from adb and will use a configuration file to know which gamepad input maps to which touch events and where in the screen. And then the TouchSimulator will inject them into the InputManagerService
 
 ## Component details
