@@ -125,3 +125,7 @@ This gives us center x: 160, x: 700 and a radious of (230 - 160) = 70. And we ad
 }
 ```
 You can know which are the axis to asign also with the 'Gamepad Test' inside the app just play with the joysticks to know which corresponds to what axis Id.
+
+These are the two basic controls, there are more in the screen but most of them will be tap mappings to a particular button.
+
+Once you have finished making the file you can use it as explain in the first section
