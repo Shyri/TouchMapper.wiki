@@ -31,14 +31,29 @@ In order to work, Touch Mapper needs a mapping config file. It will tell the app
 First you want to know which keyCode and axisCode correspond to your gamepad buttons and joysticks, at least those you want to know. You also want to know the deviceId of your gamepad. To know all that Touch Mapper has a special screen you can access opening the application and using the "Gamepad Test" button.
 
 Open that screen and click any button on your gamepad. The deviceId will display here:
-![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher2.png)
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper2.png)
+
+We will start making our mapping file with the device ID (replace with yours):
+
+```
+{
+    "deviceId": "1436698747f9cdebcff7fbaad0e5441d8c3858b7"
+}
+```
 
 Also you can check the keyCode for every button in your gamepad just by touching that button and seeing it here:
-[screenshot]
 And moving your joysticks you'll be able to tell which axis code correspond to which joystick axis.
 
 This is the data I could collect from my gamepad but it doesn't necessarily mean it will be same in yours:
-[Include gamepad data]
+
+```
+A Button : 96,
+B Button: 4,
+X Button: 99,
+Y Button: 100,
+L Button: 102,
+R Button: 103
+```
 
 If we want to know where should we map the touch events we'll need to know the coordinates of the on-screen controls. For that you can enable two developer options called "Show Taps" and "Pointer Location".
 
@@ -49,28 +64,64 @@ Connect your computer to your device using adb, for that open a terminal and typ
 
 But using you device's IP.
 
-Open Vysor in your computer and you should be able to see something like this:
-
-[screenshot]
+Open Vysor in your computer and make the game reach the screen you want to map, in my game:
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper3.png)
 
 You can check now that for every click you make in Vysor you are going to see the coordinates in the top bar.
 
 In this game, the basic actions are move and shoot.
 
 Shooting action is performed by clicking on a circle button on the bottom right side in the screen.
-[screenshot]
-Usin Vysor to click on that button will show the click coordinates. 
-Mapping the fire button:
-// TODO
-- TAP Mapping:
-	The most basic kind of mapping is the type "TAP". This represents a normal tap (touch and lift the finger) in a particular place in the screen (x and y coordinates). So we add a new mapping, like the example below:
-	[Example with tap mapping]
-	"type" is going to tell the mapp which type of mapping is it going to be, in this case "TAP".
-	"x" and "y" are the coordinates in which the tap event will be simulated
-	"keyCode" is the key code
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper4.png)
+Usin Vysor to click on that button will show the click coordinates, I will round them to x: 1800, y: 550.
+I'll add this button as a Tap Mapping. This represents a normal tap (touch and lift the finger) in a particular place in the screen (x and y coordinates). We add it like this:
+
+```
+{
+    "deviceId": "1436698747f9cdebcff7fbaad0e5441d8c3858b7"
+    "mappings": [
+       {
+         "type": "TAP",
+         "keyCode": 96,
+         "x": 1800,
+         "y": 550,
+         "action": "shoot"
+       }
+    ]
+}
+```
+
+As you can see, for every mapping we must set a type (TAP in this case). For a TAP map we need to put a keyCode, the one for the button you want to map and you can know as we saw before, and coordinates x and y. I also added an action field but this is just for me to remember what it does, this field will be ignored by the mapper.
+
 Mapping the joystick:
-TODO
-- Circle Mapping
-	This is suitable to map a normal circular joystick 
+The movement is done by a virtual joystick. For this we'll use the mapping called "circle". This one basically allows to map a joystick to a circular virtual joystick that has given x and y coordinates for the center and a radius.
 
+The following screenshots shows where the center is and how I calculate the radius moving the virtual joystick all the way to the right using vysor
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper5.png)
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper6.png)
 
+This gives us center x: 160, x: 700 and a radious of (230 - 160) = 70. And we add it to the file like this:
+```
+{
+    "deviceId": "1436698747f9cdebcff7fbaad0e5441d8c3858b7"
+    "mappings": [
+       {
+         "type": "TAP",
+         "keyCode": 96,
+         "x": 1800,
+         "y": 550,
+         "action": "shoot"
+       },
+       {
+         "type": "CIRCLE",
+         "radius": 70,
+         "x": 160,
+         "y": 700,
+         "axis_x": 0,
+         "axis_y": 1,
+         "action": "move"
+       }
+    ]
+}
+```
+You can know which are the axis to asign also with the 'Gamepad Test' inside the app just play with the joysticks to know which corresponds to what axis Id.
