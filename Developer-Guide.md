@@ -50,12 +50,15 @@ It assumes you are going to use ADB over Wifi, so it'll use the device IP to con
 
 2. Copy the config file
 The user will tell the app which configuration file to use, the app will upload it to the external storage directory inside the device where both the Android app and the TouchMapper will expect it to be
-`adb push ...`
+```
+adb push ...
+```
 
 3. Get the apk location
 Since the java classes to run from adb will be packaged inside the apk we need to know where the apk is, this will be returned by:
-
-`adb shell pm path es.shyri.touchmapper`
+```
+adb shell pm path es.shyri.touchmapper
+```
 
 4. Start the program
 This command will find the class to run inside the apk returned by previous command and run it
