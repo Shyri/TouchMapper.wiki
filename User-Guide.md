@@ -14,12 +14,14 @@ This guide assumes you are going to you use either one of the provided mapping f
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
-Run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
+Run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. 
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper1.png)
+From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
+
 
 Now in your computer launch the Touch Mapper Launcher. Select the mapping config file, input the IP of the device, then click connect.
-[screenshot]
 After some few logs it should say something like 'Server connected', and this is it, now your game input will map to touch events specified by the mapping config file.
-[screenshot]
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher1.png)
 
 Whenever you are done playing you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
@@ -29,7 +31,7 @@ In order to work, Touch Mapper needs a mapping config file. It will tell the app
 First you want to know which keyCode and axisCode correspond to your gamepad buttons and joysticks, at least those you want to know. You also want to know the deviceId of your gamepad. To know all that Touch Mapper has a special screen you can access opening the application and using the "Gamepad Test" button.
 
 Open that screen and click any button on your gamepad. The deviceId will display here:
-[screenshot]
+![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher2.png)
 
 Also you can check the keyCode for every button in your gamepad just by touching that button and seeing it here:
 [screenshot]
