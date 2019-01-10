@@ -1,27 +1,27 @@
-The following text describe a bit the process followed to make this work without needing of a root, if you just want a clear concise description of the architecture go to [TLDR](#TLDR)
+The following text describes the process followed to make this work without needing of root, if you just want a clear concise description of the architecture go to [TLDR](#TLDR)
 
 ## How to avoid rooting the device
 Android doesn't make it easy to simulate touch events. If you are familiar with Android APIs you may know there's a system service called **InputManagerService** that as the name says, it manages the input events.
 You can navigate its internals [InputManagerService](https://android.googlesource.com/platform/frameworks/base/+/a2910d0/services/java/com/android/server/input/InputManagerService.java)
-You can find a method called "**injectInputEvent**" that will in fact let you inject touch events to the system. Well the first problem comes here when you try to get the instance of the service like this:
+You can find a method called "**injectInputEvent**" that will in fact let you inject touch events to the system. The problem comes when you try to get the instance of the service like this:
 
 `(InputManager) getSystemService(Context.INPUT_SERVICE);`
 
 You are getting actually **InputManager** which is an interface that **InputManagerService** implements but doesn't expose the method "**injectInputEvent**". So the way to go is accessing that method through reflection.
 
-The next problem comes when you try to run "**injectInputEvent**". It will crash and Android will require you to declare INJECT_EVENTS permission in the AndroidManifest.xml. But... Android Studio will warn you: that permission is only valid if your application is a system application, i.e. one of the crapware apps that the manufacturer decided to ship your device with.
+The next problem comes when you try to run "**injectInputEvent**". It will crash and Android will require you to declare INJECT_EVENTS permission in the AndroidManifest.xml. But... Android Studio will warn you: that permission is only valid if your application is a system application (i.e. one of the crapware apps that the manufacturer decided to ship your device with).
 And there it is, we found the reason **why every single app that simulate touch events needs the device to be rooted**.
 
 But if you've done some Android testing, you might know that there's a program called [monkeyrunner](https://developer.android.com/studio/test/monkeyrunner/). This program can be run in an Android device through **adb**, and it is in fact allowed to simulate touch events. So even though the unix user used to run the application by Android has no permission to inject events unless it is a system app declaring INJECT_EVENTS permission, the unix user used to run monkey through adb is allowed to do so.
 
-So what if we run the "injectInputMethod" from adb? Running a java class from adb shell would just tell the ART (Android Java Virtual Machine) to run that class as a normal java program, but the user that will run that will be the one that is allowed to inject screen events. And as it turns out, it works!
+So what if we run the "injectInputMethod" from adb? Running a java class from adb shell would just tell the ART (Android Java Virtual Machine) to run that class as a normal java program, but the user that would be running that java program would be the one that is allowed to inject screen events using monkeyrunner. And as it turns out, that works!
 
 And because an apk is like a jar, just a set of classes packaged and signed, you can actually ship that particular class inside an apk, do not use it in the real Application, but invoke it through adb.
 
 ## Receiving input events
-Well the hard part is done. We have some code capable of injecting touch events. Now we need to trigger it whenever some gamepad input events arrive. Normal way to respond to a game input is just listening to **KeyEvents** or **MotionEvents** in your application, but since you want to use it while you are playing some game, our application needs to capture the gamepad input while playing that game in order to tell the **TouchSimulator** what to do. For this we need a [InputMethodService](https://developer.android.com/reference/android/inputmethodservice/InputMethodService), basically it's just like telling Android that you'll have a custom keyboard, but actually this would be a service that will capture gamepad events.
+The hard part is done. We have some code capable of injecting touch events. Now we need to trigger it whenever some gamepad input events arrive. Normal way to respond to a game input is just listening to **KeyEvents** or **MotionEvents** in your application, but since you want to use it while you are playing some game, our application needs to capture the gamepad input while the app is running in the background in order to tell the **TouchSimulator** what to do. For this we need an [InputMethodService](https://developer.android.com/reference/android/inputmethodservice/InputMethodService), basically it's just like telling Android that you'll have a custom keyboard, but actually this keyboard is invisible and it runs in a service that allows us to capture gamepad events.
 
-The problem is, this **InputMethodService** will actually run in the **context of an application** and by a user that Android creates specifically to run this app. And our **TouchSimulator** will be run by adb user and in a separated process. How do we make the InputMethodService two to talk to the TouchSimulator?
+The problem is, this **InputMethodService** will actually run in the **context of an application** and by a unix user that Android creates specifically to run this app. And our **TouchSimulator** will be run by adb user and in a separated process. How do we make the InputMethodService two to talk to the TouchSimulator?
 Android provides a few ways to perform communication between processes at a high level, but all of them require of the class **Context** to work. For InputMethodService that is not a problem, every Service has an application Context. But for TouchSimulator that simply doesn't exist because Android is not injecting a Context. After thinking a while, hooking them with a socket seemed to be the way to go.
 
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/Diagram1.png)
