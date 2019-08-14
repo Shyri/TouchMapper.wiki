@@ -1,26 +1,29 @@
 Before starting you need to know you'll need an additional way to control your Android TV device other than the gamepad that will be mapped to touch events and will , if you have a TV remote that can send CEC commands to TV that's enough. If you don't have any other way to control it I'd recommend you use [Vysor](https://www.vysor.io/) that will let you control the whole device from your computer, and also will come handy to create mapping config files.
 
 ## Initial Setup:
-* Before starting check you should have [ADB installed](https://developer.android.com/studio/command-line/adb).
+* Before starting you should have [ADB installed](https://developer.android.com/studio/command-line/adb).
 * Once you have adb installed you need to enable development tools in your Android TV box
-* Download the latest version apk [here](https://github.com/Shyri/TouchMapper/releases)
-* After installing it in your device you need to navigate Settings->Keyboard->Manage Keyboards
+* Download the latest version apk [here](https://github.com/Shyri/TouchMapper/releases) and install in your Android TV device
+* After installing, in your AndroidTV device navigate to Settings->Keyboard->Manage Keyboards
 * Search Touch Mapper and enable it.
+* (Optionally you can enable 'Pointer location' inside Developer options, this will show in the screen where the pointer events are being simulated, it is not comfortable for playing games but you can use it to check it is working properly.)
 * Now download Touch Mapper Launcher [here](https://github.com/Shyri/TouchMapperLauncher/releases)
-* And you are ready to go
+* And you are ready to go. Check the next section to know how to operate.
 
 ## How to operate:
-This guide assumes you are going to you use either one of the provided mapping files or you made your own. Here we'll use mapping for Into the Dead 2. If you don't have a mapping file for the game and want to make one jump to [this section](#creating-a-mapping-file)
+This guide assumes you are going to you use either one of the provided mapping files or you made your own. Here we'll use mapping for Into the Dead 2. If you don't have a mapping file you can use one of the provided files [here](https://github.com/Shyri/TouchMapper/tree/master/app/src/test/resources/samples) or you can create your own as shown in [this section](#creating-a-mapping-file)
+
+**Once you have your json file ready in your computer, be sure your deviceId is properly placed in it. To do it you can open TouchMapper in your Android TV device, open Gamepad Test, click any button on the device you want to use and copy the deviceId shown into your json file**
 
 You want to write down the device's IP since you'll need it soon. You can do this by entering network settings, check the current Network connection and the IP will be shown.
 
-In your computer launch the Touch Mapper Launcher. Select the mapping config file, input the IP of the device, then click connect.
-After some few logs it should say something like 'Starting server', and this is it, now your game input will map to touch events specified by the mapping config file.
+In your computer launch the Touch Mapper Launcher. Click Select ADB binary and find the adb binary you installed before, in mac you can usually find it in ./{user}/Library/Android/sdk/platform-tools/adb. Then select the mapping config json file, input the IP of the device and click connect.
+After some few logs it'll be ready.
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapperLauncher1.png)
 
-Now run Touch Mapper Android application, use the 'Select Input Method' button and select Touch Mapper. 
+Now run Touch Mapper Android application, use the 'Select Input Method' button and select TouchMapper. 
 ![](https://raw.githubusercontent.com/Shyri/TouchMapper/master/screenshots/TouchMapper1.png)
-From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will appear like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
+From this point your Gamepad Input is captured by the Touch Mapper but it will not simulate touches yet, so from your perspective it will seem like the gamepad is not working, but don't worry. You may still be able use the back and home buttons in the gamepad to navigate in Android but you'll need other way to get to the game like tv remote or Vysor.
 
 Whenever you are done playing you should close the Touch Mapper Launcher, and then in the Android TV device you should use your extra controller or Vysor to open Touch Mapper app again, use the 'Select Input Method' button and select 'Leanback keyboard' (or something similar). And your device is back to normal. Gamepad input will now work as usual.
 
